@@ -96,13 +96,13 @@ export function useWorkoutSession(routine: WorkoutRoutine | null) {
     persistSession(completedSession);
   }, [persistSession, session]);
 
-  const completeCurrentSet = useCallback(() => {
+  const completeCurrentSet = useCallback((note?: string) => {
     if (!routine || !session || session.status !== "exercising") {
       return;
     }
 
     const nowIso = getNowIso();
-    const transition = completeCurrentSetTransition(session, routine, nowIso);
+    const transition = completeCurrentSetTransition(session, routine, nowIso, note);
 
     if (transition.isSessionCompleted) {
       completeSession(transition.session);

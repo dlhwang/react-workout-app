@@ -6,9 +6,17 @@ type CurrentExercisePanelProps = {
   exercise: Exercise;
   session: WorkoutSession;
   now: Date;
+  setNote: string;
+  onSetNoteChange: (note: string) => void;
 };
 
-export function CurrentExercisePanel({ exercise, session, now }: CurrentExercisePanelProps) {
+export function CurrentExercisePanel({
+  exercise,
+  session,
+  now,
+  setNote,
+  onSetNoteChange,
+}: CurrentExercisePanelProps) {
   const currentSetElapsed = getCurrentSetElapsedSeconds(session, now);
 
   return (
@@ -39,6 +47,16 @@ export function CurrentExercisePanel({ exercise, session, now }: CurrentExercise
           <strong>{session.settingsSnapshot.globalRestSeconds}초</strong>
         </div>
       </div>
+
+      <label className="set-note-field">
+        <span>세트 메모</span>
+        <textarea
+          value={setNote}
+          onChange={(event) => onSetNoteChange(event.target.value)}
+          placeholder="예: 40kg 10회, 자세 흔들림, RPE 8"
+          rows={2}
+        />
+      </label>
 
       {exercise.memo ? <p className="memo">{exercise.memo}</p> : null}
     </section>

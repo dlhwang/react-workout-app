@@ -42,6 +42,7 @@ export type CompletedSet = {
   exerciseId: string;
   exerciseName: string;
   setNumber: number;
+  note?: string;
   startedAt: string;
   completedAt: string;
   durationSeconds: number;

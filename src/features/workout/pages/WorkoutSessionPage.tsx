@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import type { useWorkoutSession } from "../hooks/useWorkoutSession";
 import {
   getCurrentExercise,
@@ -18,6 +19,11 @@ type WorkoutSessionPageProps = {
 
 export function WorkoutSessionPage({ routine, runner, onExit }: WorkoutSessionPageProps) {
   const { now, primaryAction, session } = runner;
+  const [setNote, setSetNote] = useState("");
+
+  useEffect(() => {
+    setSetNote("");
+  }, [session?.currentExerciseIndex, session?.currentSet]);
 
   if (!session) {
     return null;
@@ -28,6 +34,13 @@ export function WorkoutSessionPage({ routine, runner, onExit }: WorkoutSessionPa
   const isRestView =
     session.status === "resting" ||
     (session.status === "paused" && session.statusBeforePause === "resting");
+  const primaryActionWithSetNote =
+    session.status === "exercising"
+      ? {
+          ...primaryAction,
+          action: () => runner.completeCurrentSet(setNote),
+        }
+      : primaryAction;
 
   return (
     <main className="app-shell session-shell">
@@ -55,10 +68,16 @@ export function WorkoutSessionPage({ routine, runner, onExit }: WorkoutSessionPa
       {isRestView ? (
         <RestTimerPanel routine={routine} session={session} now={now} />
       ) : (
-        <CurrentExercisePanel exercise={currentExercise} session={session} now={now} />
+        <CurrentExercisePanel
+          exercise={currentExercise}
+          session={session}
+          now={now}
+          setNote={setNote}
+          onSetNoteChange={setSetNote}
+        />
       )}
 
-      <PrimaryWorkoutButton primaryAction={primaryAction} />
+      <PrimaryWorkoutButton primaryAction={primaryActionWithSetNote} />
     </main>
   );
 }

@@ -81,8 +81,9 @@ export function WorkoutSummaryPage({
           <ul className="summary-list summary-list--sets">
             {session.completedSets.map((set, index) => (
               <li key={`${set.exerciseId}-${set.setNumber}-${index}`}>
-                <span>
+                <span className="summary-set-detail">
                   {set.exerciseName} {set.setNumber}세트
+                  {set.note ? <small>{set.note}</small> : null}
                 </span>
                 <strong>{formatTimer(set.durationSeconds)}</strong>
               </li>

@@ -41,13 +41,16 @@ export function completeCurrentSetTransition(
   session: WorkoutSession,
   routine: WorkoutRoutine,
   nowIso: string,
+  note?: string,
 ) {
   const currentExercise = getCurrentExercise(routine, session);
   const plannedRestSeconds = session.settingsSnapshot.globalRestSeconds;
+  const trimmedNote = note?.trim();
   const completedSet: CompletedSet = {
     exerciseId: currentExercise.id,
     exerciseName: currentExercise.name,
     setNumber: session.currentSet,
+    note: trimmedNote || undefined,
     startedAt: session.currentSetStartedAt ?? nowIso,
     completedAt: nowIso,
     durationSeconds: secondsBetween(session.currentSetStartedAt ?? nowIso, nowIso),

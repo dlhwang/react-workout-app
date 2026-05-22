@@ -317,6 +317,30 @@ dd,
   line-height: 1.5;
 }
 
+.set-note-field {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.set-note-field span {
+  color: #f8fafc;
+  font-weight: 850;
+}
+
+.set-note-field textarea {
+  width: 100%;
+  min-height: 76px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  padding: 12px;
+  color: #f8fafc;
+  background: rgba(255, 255, 255, 0.06);
+  font: inherit;
+  line-height: 1.45;
+  resize: vertical;
+}
+
 .next-block {
   margin-top: 14px;
   padding: 14px;
@@ -403,6 +427,20 @@ dd,
 .summary-list--sets {
   max-height: 260px;
   overflow: auto;
+}
+
+.summary-set-detail {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+
+.summary-set-detail small {
+  color: #aebdd0;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
 }
 
 .summary-shell {
